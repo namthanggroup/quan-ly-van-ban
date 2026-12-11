@@ -1,0 +1,22 @@
+# Dependencies & Build Output
+node_modules/
+dist/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Runtime Uploaded Documents, Signatures & Seals
+uploads/
+
+# Local Reference / Sample Files (Sensitive - Do Not Commit)
+Chữ ký mẫu - Smart CA/
+chu ky.jpg
+Thong_Bao_*.pdf
+
+# OS & Logs
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini

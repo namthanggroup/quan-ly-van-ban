@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --background: #F8FAFC;
+  --foreground: #0F172A;
+  --brand-primary: #8BC34A;
+  --brand-primary-dark: #2E7D32;
+  --brand-primary-light: #F1F8E9;
+  --brand-primary-border: #C5E1A5;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: #F8FAFC;
+  color: #0F172A;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.015em;
+}
+
+.font-mono,
+.tabular-nums {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Selection mang sắc thái Eco-Lime Nam Thắng */
+::selection {
+  background-color: #DCEDC8;
+  color: #0F1F0E;
+}
+
+/* Con trỏ nhập liệu màu Xanh Rừng Nam Thắng */
+input,
+textarea,
+[contenteditable="true"] {
+  caret-color: #2E7D32;
+}
+
+/* Chống iOS Safari / Zalo In-App Browser tự động zoom giật trang khi chạm vào ô nhập liệu */
+@media (max-width: 639px) {
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]):not([readonly]):not(:disabled),
+textarea:not([readonly]):not(:disabled),
+select:not(:disabled) {
+  background-color: #FFFFFF !important;
+}
+
+/* Thanh cuộn mảnh chuẩn Enterprise */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@layer components {
+  /* Chuẩn hóa ô nhập liệu Enterprise Nam Thắng (tối ưu chiều cao cảm ứng 40px trên Mobile) */
+  .nt-input {
+    @apply h-10 sm:h-9 w-full rounded-md border border-[#CBD5E1] bg-white px-3 py-1.5 text-sm text-[#0F172A] placeholder:text-[#64748B] transition-colors focus:border-[#8BC34A] focus:outline-none focus:ring-2 focus:ring-[#8BC34A]/30 disabled:cursor-not-allowed disabled:bg-[#F1F5F9] disabled:text-[#64748B];
+  }
+
+  /* Huy hiệu Số văn bản / Mã đơn vị chuẩn Nam Thắng */
+  .nt-plate-badge {
+    @apply inline-flex items-center gap-1.5 rounded-md border border-[#C5E1A5] bg-[#F1F8E9] px-2.5 py-0.5 font-mono text-xs font-bold tracking-wider text-[#0F1F0E] uppercase shadow-2xs;
+  }
+
+  /* Nền thương hiệu chính với chữ tối #0F1F0E bắt buộc (Carbon-On-Lime Rule) */
+  .bg-brand-primary {
+    background-color: #8BC34A;
+    color: #0F1F0E;
+  }
+}
+
+.sig-checkerboard {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(45deg, #f1f5f9 25%, transparent 25%),
+    linear-gradient(-45deg, #f1f5f9 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #f1f5f9 75%),
+    linear-gradient(-45deg, transparent 75%, #f1f5f9 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+}
